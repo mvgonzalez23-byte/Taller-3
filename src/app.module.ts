@@ -2,10 +2,10 @@ import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path';
+import { TasksModule } from './tasks/tasks.module';
 
 /**
  * Módulo principal de la aplicación.
- * Configura el motor GraphQL en modo Code First.
  */
 @Module({
   imports: [
@@ -14,6 +14,7 @@ import { join } from 'path';
       autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
       sortSchema: true,
     }),
+    TasksModule,
   ],
 })
 export class AppModule {}
