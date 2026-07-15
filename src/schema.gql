@@ -1,0 +1,56 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateTaskInput {
+  assignedTo: String!
+  description: String!
+  project: String!
+  status: TaskStatus! = BACKLOG
+  tags: [String!]! = []
+  title: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  createTask(createTaskInput: CreateTaskInput!): Task!
+  removeTask(id: ID!): Boolean!
+  updateTask(updateTaskInput: UpdateTaskInput!): Task!
+}
+
+type Query {
+  task(id: ID!): Task!
+  tasks: [Task!]!
+}
+
+type Task {
+  assignedTo: String!
+  createdAt: DateTime!
+  description: String!
+  id: ID!
+  project: String!
+  status: TaskStatus!
+  tags: [String!]!
+  title: String!
+}
+
+enum TaskStatus {
+  BACKLOG
+  DONE
+  IN_PROGRESS
+  TO_DO
+}
+
+input UpdateTaskInput {
+  assignedTo: String
+  description: String
+  id: ID!
+  project: String
+  status: TaskStatus = BACKLOG
+  tags: [String!] = []
+  title: String
+}
